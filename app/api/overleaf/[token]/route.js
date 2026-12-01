@@ -137,8 +137,10 @@ async function compileProject(token) {
     }
   );
 
-  if (!res.data?.outputFiles) errorHandler("Compilation failed", res.status);
-
+  if (!res.data?.outputFiles) {
+  console.error("[COMPILE ERROR]", res.status, JSON.stringify(res.data, null, 2));
+  errorHandler(`Compilation failed: ${JSON.stringify(res.data)}`, res.status);
+}
   console.log("[INFO] Compilation output received");
   return res.data;
 }
