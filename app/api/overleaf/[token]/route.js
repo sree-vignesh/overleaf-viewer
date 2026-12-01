@@ -119,7 +119,7 @@ async function compileProject(token) {
   const res = await axios.post(
     `${base}/project/${projectId}/compile`,
     {
-      rootDoc: "main.tex",
+      rootResourcePath: "main.tex",
       draft: false,
       check: "silent",
       incrementalCompilesEnabled: false,
